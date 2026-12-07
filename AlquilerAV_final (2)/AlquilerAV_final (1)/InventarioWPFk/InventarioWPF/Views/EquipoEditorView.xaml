@@ -1,0 +1,31 @@
+<UserControl x:Class="InventarioWPF.Views.EquipoEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:InventarioWPF.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="250">
+    <StackPanel>
+        <TextBlock Text="Código" />
+        <TextBox Margin="0,2,0,8" Text="{Binding Codigo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" CharacterCasing="Upper" MaxLength="20" />
+        <TextBlock Text="Nombre" />
+        <TextBox Margin="0,2,0,8" Text="{Binding Nombre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="Categoría" />
+        <ComboBox Margin="0,2,0,8" ItemsSource="{Binding Categorias}" DisplayMemberPath="Nombre" SelectedItem="{Binding CategoriaSeleccionada}" />
+        <TextBlock Text="Tarifa diaria (L)" />
+        <TextBox Margin="0,2,0,8" Text="{Binding TarifaTexto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="Cantidad total" />
+        <TextBox Margin="0,2,0,8" Text="{Binding CantidadTexto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="Estado" />
+        <ComboBox Margin="0,2,0,8" ItemsSource="{Binding Estados}" SelectedItem="{Binding EstadoSeleccionado}" />
+        <CheckBox Content="Activo" IsChecked="{Binding Activo}" Margin="0,0,0,12" />
+
+        <TextBlock Text="{Binding MensajeError}" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+        <Button Content="Agregar" Command="{Binding AgregarCommand}" Margin="0,0,0,6" />
+        <Button Content="Actualizar" Command="{Binding ActualizarCommand}" Margin="0,0,0,6" />
+        <Button Content="Eliminar" Command="{Binding EliminarCommand}" Margin="0,0,0,6" />
+        <Button Content="Limpiar" Command="{Binding LimpiarCommand}" />
+    </StackPanel>
+</UserControl>

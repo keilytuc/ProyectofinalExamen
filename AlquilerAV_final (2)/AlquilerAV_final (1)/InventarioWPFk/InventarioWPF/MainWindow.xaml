@@ -1,0 +1,55 @@
+<Window x:Class="InventarioWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InventarioWPF"
+        xmlns:views="clr-namespace:InventarioWPF.Views"
+        xmlns:vm="clr-namespace:InventarioWPF.ViewModels"
+        mc:Ignorable="d"
+        Title="AudioVisual Catracho - Alquiler de equipos" Height="700" Width="1150" MinWidth="950" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:InicioViewModel}">
+            <views:InicioView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EquipoViewModel}">
+            <views:EquiposView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ClienteViewModel}">
+            <views:ClientesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AlquilerViewModel}">
+            <views:AlquilerView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DevolucionViewModel}">
+            <views:DevolucionesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ConsultaViewModel}">
+            <views:ConsultasView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReporteViewModel}">
+            <views:ReportesView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Background="#1F3A5F">
+            <TextBlock Text="AV Catracho" Foreground="White" FontSize="18" FontWeight="Bold" Margin="12,16,12,20"/>
+            <Button Content="Inicio" Command="{Binding IrInicioCommand}" Margin="8,0,8,6" Padding="6"/>
+            <Button Content="Equipos" Command="{Binding IrEquiposCommand}" Margin="8,0,8,6" Padding="6"/>
+            <Button Content="Clientes" Command="{Binding IrClientesCommand}" Margin="8,0,8,6" Padding="6"/>
+            <Button Content="Nuevo alquiler" Command="{Binding IrAlquilerCommand}" Margin="8,0,8,6" Padding="6"/>
+            <Button Content="Devoluciones" Command="{Binding IrDevolucionesCommand}" Margin="8,0,8,6" Padding="6"/>
+            <Button Content="Consultas" Command="{Binding IrConsultasCommand}" Margin="8,0,8,6" Padding="6"/>
+            <Button Content="Reportes" Command="{Binding IrReportesCommand}" Margin="8,0,8,6" Padding="6"/>
+        </StackPanel>
+
+        <ContentControl Grid.Column="1" Content="{Binding VistaActual}"/>
+    </Grid>
+</Window>

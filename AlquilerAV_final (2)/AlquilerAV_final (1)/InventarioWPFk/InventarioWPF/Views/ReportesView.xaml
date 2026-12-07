@@ -1,0 +1,50 @@
+<UserControl x:Class="InventarioWPF.Views.ReportesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:InventarioWPF.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="550" d:DesignWidth="900">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Reporte de ingresos por período" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Desde"/>
+                <DatePicker Width="140" SelectedDate="{Binding Desde}"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Hasta"/>
+                <DatePicker Width="140" SelectedDate="{Binding Hasta}"/>
+            </StackPanel>
+            <Button Content="Consultar" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Bottom" Command="{Binding ConsultarCommand}"/>
+            <Button Content="Generar PDF" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Bottom" Command="{Binding GenerarPdfCommand}"/>
+            <Button Content="Exportar Excel" Padding="8,2" VerticalAlignment="Bottom" Command="{Binding ExportarExcelCommand}"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="{Binding Totales}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Alquileres}" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="No." Binding="{Binding Id}" Width="45"/>
+                <DataGridTextColumn Header="Entrega" Binding="{Binding FechaEntrega, StringFormat=dd/MM/yyyy}" Width="85"/>
+                <DataGridTextColumn Header="Cliente" Binding="{Binding Cliente}" Width="*"/>
+                <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="70"/>
+                <DataGridTextColumn Header="Importe" Binding="{Binding TotalBase, StringFormat=N2}" Width="90"/>
+                <DataGridTextColumn Header="Recargos" Binding="{Binding TotalRecargos, StringFormat=N2}" Width="85"/>
+                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=N2}" Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="4" Margin="0,10,0,0" Text="{Binding StatusMessage}" FontWeight="SemiBold" />
+    </Grid>
+</UserControl>

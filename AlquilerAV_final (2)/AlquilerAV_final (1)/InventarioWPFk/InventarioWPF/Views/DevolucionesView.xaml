@@ -1,0 +1,75 @@
+<UserControl x:Class="InventarioWPF.Views.DevolucionesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:InventarioWPF.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="550" d:DesignWidth="900">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Devoluciones" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- alquileres con equipo pendiente -->
+        <DockPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,0">
+            <TextBlock DockPanel.Dock="Top" Text="1. Seleccione el alquiler" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <Grid>
+                <DataGrid ItemsSource="{Binding AlquileresPendientes}" SelectedItem="{Binding AlquilerSeleccionado}"
+                          AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="No." Binding="{Binding Id}" Width="45"/>
+                        <DataGridTextColumn Header="Cliente" Binding="{Binding Cliente}" Width="*"/>
+                        <DataGridTextColumn Header="Devolver el" Binding="{Binding FechaDevolucionPrevista, StringFormat=dd/MM/yyyy}" Width="90"/>
+                        <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="70"/>
+                        <DataGridTextColumn Header="Pend." Binding="{Binding Pendientes}" Width="45"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="No hay alquileres pendientes de devolver." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"
+                           Visibility="{Binding NoHayPendientes, Converter={StaticResource BoolToVis}}"/>
+            </Grid>
+        </DockPanel>
+
+        <!-- equipos del alquiler -->
+        <DockPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,0">
+            <TextBlock DockPanel.Dock="Top" Text="2. Seleccione el equipo que regresa" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <DataGrid ItemsSource="{Binding Lineas}" SelectedItem="{Binding LineaSeleccionada}"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="75"/>
+                    <DataGridTextColumn Header="Equipo" Binding="{Binding Equipo}" Width="*"/>
+                    <DataGridTextColumn Header="Alquilado" Binding="{Binding Cantidad}" Width="70"/>
+                    <DataGridTextColumn Header="Devuelto" Binding="{Binding CantidadDevuelta}" Width="65"/>
+                    <DataGridTextColumn Header="Pendiente" Binding="{Binding Pendiente}" Width="70"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Cantidad que devuelve"/>
+                    <TextBox Width="80" Text="{Binding CantidadTexto, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Fecha real de devolución"/>
+                    <DatePicker Width="140" SelectedDate="{Binding FechaDevolucion}"/>
+                </StackPanel>
+                <Button Content="Registrar devolución" Padding="10,4" VerticalAlignment="Bottom" Command="{Binding RegistrarCommand}"/>
+            </StackPanel>
+            <TextBlock Text="{Binding Desglose}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+            <TextBlock Text="{Binding MensajeError}" Foreground="Red" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Margin="0,10,0,0" Text="{Binding StatusMessage}" FontWeight="SemiBold" />
+    </Grid>
+</UserControl>

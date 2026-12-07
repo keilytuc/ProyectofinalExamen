@@ -1,0 +1,29 @@
+<UserControl x:Class="InventarioWPF.Views.ClienteEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:InventarioWPF.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="250">
+    <StackPanel>
+        <TextBlock Text="Nombre" />
+        <TextBox Margin="0,2,0,8" Text="{Binding Nombre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="DNI o RTN (opcional)" />
+        <TextBox Margin="0,2,0,8" Text="{Binding Identificacion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="Teléfono (+504)" />
+        <TextBox Margin="0,2,0,8" Text="{Binding Telefono, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MaxLength="9" />
+        <TextBlock Text="Correo" />
+        <TextBox Margin="0,2,0,8" Text="{Binding Correo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="Dirección" />
+        <TextBox Margin="0,2,0,8" Text="{Binding Direccion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <CheckBox Content="Activo" IsChecked="{Binding Activo}" Margin="0,0,0,12" />
+
+        <TextBlock Text="{Binding MensajeError}" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+        <Button Content="Agregar" Command="{Binding AgregarCommand}" Margin="0,0,0,6" />
+        <Button Content="Actualizar" Command="{Binding ActualizarCommand}" Margin="0,0,0,6" />
+        <Button Content="Eliminar" Command="{Binding EliminarCommand}" Margin="0,0,0,6" />
+        <Button Content="Limpiar" Command="{Binding LimpiarCommand}" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,102 @@
+<UserControl x:Class="InventarioWPF.Views.AlquilerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:InventarioWPF.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="550" d:DesignWidth="900">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Nuevo alquiler" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- cliente y fechas -->
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Cliente"/>
+                <ComboBox Width="250" ItemsSource="{Binding Clientes}" DisplayMemberPath="Nombre" SelectedItem="{Binding ClienteSeleccionado}"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Fecha de entrega"/>
+                <DatePicker Width="140" SelectedDate="{Binding FechaEntrega}"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Fecha de devolución"/>
+                <DatePicker Width="140" SelectedDate="{Binding FechaDevolucion}"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Bottom">
+                <TextBlock Text="{Binding DiasTexto}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding ErrorFechas}" Foreground="Red"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- equipos disponibles -->
+        <DockPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,0">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Text="Buscar equipo:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox Width="180" Text="{Binding Busqueda, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+                <TextBlock Text="Cantidad:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox Width="50" Text="{Binding CantidadTexto, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Content="Agregar al alquiler" Margin="8,0,0,0" Padding="8,2" Command="{Binding AgregarLineaCommand}"/>
+            </StackPanel>
+            <DataGrid ItemsSource="{Binding Equipos}" SelectedItem="{Binding EquipoSeleccionado}"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="75"/>
+                    <DataGridTextColumn Header="Equipo" Binding="{Binding Nombre}" Width="*"/>
+                    <DataGridTextColumn Header="Tarifa" Binding="{Binding TarifaDiaria, StringFormat=N2}" Width="75"/>
+                    <DataGridTextColumn Header="Disponible" Binding="{Binding CantidadDisponible}" Width="75"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- lineas del alquiler -->
+        <DockPanel Grid.Row="2" Grid.Column="1" Margin="8,0,0,0">
+            <TextBlock DockPanel.Dock="Top" Text="Equipos del alquiler" FontWeight="SemiBold" Margin="0,4,0,8"/>
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                <Button Content="Quitar línea" HorizontalAlignment="Left" Padding="8,2" Command="{Binding QuitarLineaCommand}"/>
+                <TextBlock Text="{Binding Total, StringFormat='Total: L {0:N2}'}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Right"/>
+            </StackPanel>
+            <Grid>
+                <DataGrid ItemsSource="{Binding Lineas}" SelectedItem="{Binding LineaSeleccionada}"
+                          AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="75"/>
+                        <DataGridTextColumn Header="Equipo" Binding="{Binding Nombre}" Width="*"/>
+                        <DataGridTextColumn Header="Cant." Binding="{Binding Cantidad}" Width="45"/>
+                        <DataGridTextColumn Header="Disp." Binding="{Binding Disponible}" Width="45"/>
+                        <DataGridTextColumn Header="Tarifa" Binding="{Binding TarifaDiaria, StringFormat=N2}" Width="75"/>
+                        <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal, StringFormat=N2}" Width="85"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="Agregue equipos desde la lista de la izquierda." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"
+                           Visibility="{Binding NoHayLineas, Converter={StaticResource BoolToVis}}"/>
+            </Grid>
+        </DockPanel>
+
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,8,0,0">
+            <TextBlock Text="Observaciones"/>
+            <TextBox Text="{Binding Observaciones, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+            <TextBlock Text="{Binding MensajeError}" Foreground="Red" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <Button Content="Confirmar alquiler" Padding="10,4" Margin="0,0,8,0" Command="{Binding ConfirmarCommand}"/>
+                <Button Content="Limpiar" Padding="10,4" Command="{Binding LimpiarCommand}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Margin="0,10,0,0" Text="{Binding StatusMessage}" FontWeight="SemiBold" />
+    </Grid>
+</UserControl>
